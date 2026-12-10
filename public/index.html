@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909"><title>P2Pxelp Hub</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><span class="tiny-mark">P</span><div><b>P2Pxelp Hub</b><small>МИНИ-ПРИЛОЖЕНИЕ</small></div><button id="adminTop" class="icon-btn hidden" aria-label="Админ-панель">⚙</button></header>
+    <main id="app">
+      <section id="gate" class="gate hidden">
+        <div class="brand-orb"><span>P2Pxelp</span><em>HUB</em></div>
+        <h1>Доступ для подписчиков</h1><p>Подпишитесь на официальный канал, чтобы открыть материалы P2Pxelp Hub.</p>
+        <a class="gold-btn" href="https://t.me/P2PXelphub" target="_blank" rel="noreferrer">Подписаться на канал</a>
+        <button id="checkAccess" class="outline-btn">Я подписался — проверить</button><p id="gateMsg" class="muted"></p>
+      </section>
+      <section id="loading" class="loading">Загружаем P2Pxelp Hub…</section>
+      <section id="home" class="page hidden">
+        <div class="hero"><div class="hero-glow"></div><div class="hero-brand">P2Pxelp</div><div class="hero-tag">HUB</div><p>Материалы, разборы и полезные инструменты — в одном месте</p></div>
+        <div class="stats"><div><strong>01</strong><span>База знаний</span></div><div><strong>24/7</strong><span>Доступ</span></div><div><strong>4</strong><span>Раздела</span></div></div>
+        <div class="section-head"><h2>Разделы</h2><span>ВЫБЕРИТЕ ТЕМУ</span></div>
+        <div class="tiles">
+          <button data-tab="materials"><i>▤</i><b>Материалы</b><span>Уроки и инструкции</span></button>
+          <button data-tab="strategies"><i>⌁</i><b>Стратегии</b><span>Подходы и аналитика</span></button>
+          <button data-tab="links"><i>◇</i><b>Инструменты</b><span>Сервисы и ресурсы</span></button>
+          <button data-tab="safety"><i>♢</i><b>Безопасность</b><span>Правила и чек-листы</span></button>
+        </div>
+        <div class="note"><b>ВАЖНО</b><p>Проверяйте условия площадок, соблюдайте правила платёжных сервисов и не используйте чужие реквизиты или аккаунты.</p></div>
+      </section>
+      <section id="materials" class="page hidden">
+        <div class="page-title"><span class="line-icon">▤</span><div><h1>Учебные материалы</h1><p>База знаний P2Pxelp Hub</p></div></div>
+        <input id="search" class="search" placeholder="⌕  Поиск по материалам…">
+        <div class="chips"><button class="active" data-filter="Все">Все</button><button data-filter="Основы">Основы</button><button data-filter="Стратегии">Стратегии</button><button data-filter="Безопасность">Безопасность</button></div>
+        <div id="postList" class="post-list"></div>
+      </section>
+      <section id="strategies" class="page hidden"><div class="page-title"><span class="line-icon">⌁</span><div><h1>Стратегии</h1><p>Анализ и управление рисками</p></div></div><div class="content-card"><h3>Системный подход</h3><p>Сравнивайте условия площадок, учитывайте комиссии, лимиты, сроки расчётов и возможные риски. Не принимайте решения только по заявленной доходности.</p></div><div class="content-card"><h3>Планирование</h3><p>Фиксируйте критерии входа и выхода, ведите журнал операций и заранее определяйте допустимый риск.</p></div></section>
+      <section id="links" class="page hidden"><div class="page-title"><span class="line-icon">◇</span><div><h1>Инструменты</h1><p>Полезные сервисы</p></div></div><div class="content-card"><h3>Перед использованием сервиса</h3><p>Проверяйте официальный адрес сайта, условия обслуживания, комиссии и доступность сервиса в вашей стране.</p></div></section>
+      <section id="safety" class="page hidden"><div class="page-title"><span class="line-icon">♢</span><div><h1>Безопасность</h1><p>Проверки перед каждой операцией</p></div></div><div class="content-card"><h3>Правила перед сделкой</h3><ul><li>Проверяйте репутацию и историю контрагента.</li><li>Сверяйте сумму, курс, лимиты и условия оплаты.</li><li>Используйте только собственные счета и реквизиты.</li><li>Не переходите по подозрительным ссылкам и не сообщайте коды.</li><li>Сохраняйте подтверждения операций.</li></ul></div><div class="content-card"><h3>Чек-лист безопасности</h3><div id="checklist"></div></div></section>
+      <section id="about" class="page hidden"><div class="page-title"><span class="line-icon">ⓘ</span><div><h1>О приложении</h1><p>P2Pxelp Hub</p></div></div><div class="content-card"><h3>Знания. Практика. Безопасность.</h3><p>P2Pxelp Hub — учебное пространство с материалами, инструментами и рекомендациями по безопасной работе с P2P-площадками.</p><a href="https://t.me/P2PXelphub" class="text-link">Официальный Telegram-канал ↗</a></div></section>
+      <section id="admin" class="page hidden">
+        <div class="page-title"><span class="line-icon">⚙</span><div><h1>Админ-панель</h1><p>Управление публикациями</p></div></div>
+        <form id="postForm" class="content-card"><label>Название<input name="title" required placeholder="Например: Основы P2P"></label><label>Раздел<select name="category"><option>Основы</option><option>Стратегии</option><option>Безопасность</option><option>Инструменты</option></select></label><label>Краткое описание<input name="description" placeholder="Коротко о материале"></label><label>Текст материала<textarea name="body" rows="5" placeholder="Текст урока…"></textarea></label><label>Фото и видео<input name="media" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple></label><div id="preview" class="preview"></div><button class="gold-btn" type="submit">Опубликовать материал</button><p id="adminMsg" class="muted"></p></form>
+        <div class="content-card"><h3>Опубликованные материалы</h3><div id="adminPosts"></div></div>
+      </section>
+    </main>
+    <nav class="bottom-nav"><button data-tab="home" class="selected"><span>⌂</span>Главная</button><button data-tab="materials"><span>▤</span>Материалы</button><button data-tab="searchTab"><span>⌕</span>Поиск</button><button data-tab="about"><span>ⓘ</span>О приложении</button></nav>
+  </div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div>
+  <script src="/app.js"></script>
+</body></html>
