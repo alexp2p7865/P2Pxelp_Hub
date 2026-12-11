@@ -18,7 +18,6 @@ function showPage(id) {
   if(id==='admin') renderAdmin();
 }
 function openStrategyCategory(category) {
-  showPage('strategies');
   const section = document.getElementById('strategyCategories');
   if (section) section.dataset.category = category;
 }
