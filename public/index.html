@@ -38,8 +38,20 @@
       <section id="strategies" class="page hidden">
         
         <div class="content-card" style="display:flex;flex-direction:column;gap:14px;">
-  <button class="strategy-card" onclick="openStrategyCategory('local')">Связки</button>
-  <button class="strategy-card" onclick="openStrategyCategory('international')">Связки международные</button>
+  <button class="strategy-card" onclick="openStrategyCategory('local')">
+  <span class="strategy-card-text">
+    <b>Связки</b>
+    <small>Актуальные схемы<br>на локальном рынке</small>
+  </span>
+  <span class="strategy-card-icon">⇄　›</span>
+</button>
+<button class="strategy-card" onclick="openStrategyCategory('international')">
+  <span class="strategy-card-text">
+    <b>Связки международные</b>
+    <small>Рабочие схемы<br>на зарубежных рынках</small>
+  </span>
+  <span class="strategy-card-icon">◎　›</span>
+</button>
 </div>
         <div class="strategy-decoration">
   <span></span><span></span><span></span>
