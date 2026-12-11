@@ -20,6 +20,7 @@ function showPage(id) {
 function openStrategyCategory(category) {
   showPage('strategies');
   const section = document.getElementById('strategyCategories');
+ 
   if (section) section.dataset.category = category;
 }
 function showGate(message='') { $('loading').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gateMsg').textContent=message; }
