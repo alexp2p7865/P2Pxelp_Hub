@@ -18,14 +18,25 @@ function showPage(id) {
   if(id==='admin') renderAdmin();
 }
 function openStrategyCategory(category) {
-  showPage('strategies');
-const section = document.getElementById('strategyContent');
-if (section) {
-  section.classList.remove('hidden');
-  section.innerHTML = category === 'local'
-    ? '<h2>Связки</h2>'
-    : '<h2>Связки международные</h2>';
+showPage('strategies');
+const section = document.getElementById('strategies');
+const content = document.getElementById('strategyContent');
+if (!section || !content) return;
+
+const chooser = section.querySelector('.content-card');
+if (chooser) chooser.classList.add('hidden');
+
+content.classList.remove('hidden');
+content.innerHTML = <button class="back-btn" onclick="closeStrategyCategory()">← Назад</button> <h2>${category === 'local' ? 'Связки' : 'Связки международные'}</h2>;
 }
+
+function closeStrategyCategory() {
+const section = document.getElementById('strategies');
+const content = document.getElementById('strategyContent');
+if (!section || !content) return;
+
+content.classList.add('hidden');
+section.querySelector('.content-card').classList.remove('hidden');
 }
 function showGate(message='') { $('loading').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gateMsg').textContent=message; }
 async function checkAccess() {
