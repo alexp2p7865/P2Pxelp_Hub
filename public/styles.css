@@ -124,3 +124,36 @@
   transform: rotate(-9deg);
   box-shadow: 0 -8px 18px rgba(201,155,69,0.18);
 }
+/* Исправление карточек и экрана связок */
+#strategies .strategy-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  padding-right: 90px;
+}
+
+#strategies .strategy-card-icon {
+  flex-shrink: 0;
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#strategyContent {
+  margin-top: -150px;
+  position: relative;
+  z-index: 2;
+}
+
+#strategyContent .back-button,
+#strategyContent button:first-child {
+  background: linear-gradient(145deg, #242424, #111111);
+  color: #e8c36c;
+  border: 1px solid #b88936;
+  border-radius: 16px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
