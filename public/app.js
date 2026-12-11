@@ -28,6 +28,12 @@ if (chooser) chooser.classList.add('hidden');
 
 content.classList.remove('hidden');
 content.innerHTML = <button class="back-btn" onclick="closeStrategyCategory()">← Назад</button> <h2>${category === 'local' ? 'Связки' : 'Связки международные'}</h2>;
+  <div class="content-card" onclick="openStrategyCategory('local')">
+  <b>Связки</b>
+</div>
+<div class="content-card" onclick="openStrategyCategory('international')">
+  <b>Связки международные</b>
+</div>
 }
 
 function closeStrategyCategory() {
