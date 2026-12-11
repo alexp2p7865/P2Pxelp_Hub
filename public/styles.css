@@ -130,30 +130,37 @@
   box-sizing: border-box;
   width: 100%;
   overflow: hidden;
-  padding-right: 90px;
+  padding-right: 130px;
 }
 
 #strategies .strategy-card-icon {
   flex-shrink: 0;
   position: absolute;
-  right: 48px;
+  right: 64px;
   top: 50%;
   transform: translateY(-50%);
 }
 
 #strategyContent {
-  margin-top: -150px;
+  margin-top: -220px;
   position: relative;
   z-index: 2;
 }
 
 #strategyContent .back-button,
 #strategyContent button:first-child {
-  background: linear-gradient(145deg, #242424, #111111);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 150px;
+  padding: 13px 24px;
+  margin: 0 0 28px 0;
+  background: linear-gradient(145deg, #292929, #111111);
   color: #e8c36c;
   border: 1px solid #b88936;
-  border-radius: 16px;
-  padding: 12px 20px;
+  border-radius: 14px;
   font-size: 16px;
   font-weight: 600;
+  box-shadow: 0 4px 14px rgba(184, 137, 54, 0.12);
 }
