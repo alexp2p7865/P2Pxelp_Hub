@@ -167,3 +167,6 @@
   font-weight: 600;
   box-shadow: 0 4px 14px rgba(184, 137, 54, 0.12);
 }
+#loading.hidden {
+  display: none !important;
+}
