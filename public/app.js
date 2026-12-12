@@ -42,6 +42,56 @@ if (!section || !content) return;
 content.classList.add('hidden');
 section.querySelector('.content-card').classList.remove('hidden');
 }
+const safetyLessons = [
+{
+title: 'Основы безопасной P2P-торговли',
+text: 'Перед каждой сделкой проверяй условия объявления, имя контрагента и реквизиты. Не торопись подтверждать оплату. Отпускай криптовалюту только после фактического поступления денег.'
+},
+{
+title: 'Поддельные платежи и чеки',
+text: 'Не доверяй скриншотам, SMS и присланным квитанциям. Самостоятельно открой банковское приложение и проверь поступление денег. Не принимай чеки и обещания перевода через ESCROW.'
+},
+{
+title: 'Апелляции и спорные ситуации',
+text: 'Если возник спор, не отменяй ордер и не соглашайся на взаимную отмену под давлением. Сохрани переписку и подтверждения платежей. Обратись в поддержку платформы через официальный интерфейс.'
+},
+{
+title: 'Фишинг и поддельная поддержка',
+text: 'Не переходи по подозрительным ссылкам и не сообщай коды входа. Сотрудники поддержки не должны просить переводить им криптовалюту. Проверяй адрес сайта и отправителя письма.'
+},
+{
+title: 'Посредники и схемы с участниками',
+text: 'Не проводи сделки через третьих лиц. Имя отправителя платежа должно совпадать с именем контрагента на платформе. Не используй чужие реквизиты.'
+},
+{
+title: 'Другие схемы мошенничества',
+text: 'Остерегайся просьб отменить ордер после оплаты, подозрительных наличных сделок и обещаний лёгкого заработка. Не отправляй деньги ради получения бонусов или выигрышей.'
+},
+{
+title: 'Практика защиты сделки',
+text: 'Перед обменом проверь профиль контрагента, условия объявления, реквизиты и сумму. Во время сделки сохраняй подтверждения. После оплаты проверь фактическое поступление средств.'
+}
+];
+
+function openSafetyModule(index) {
+const content = document.getElementById('safetyModuleContent');
+if (!content || !safetyLessons[index]) return;
+
+const lesson = safetyLessons[index];
+content.classList.remove('hidden');
+
+content.innerHTML = <button class="back-btn" onclick="closeSafetyModule()">← Назад к модулям</button> <h2>${lesson.title}</h2> <p>${lesson.text}</p>;
+
+content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeSafetyModule() {
+const content = document.getElementById('safetyModuleContent');
+if (content) {
+content.classList.add('hidden');
+content.innerHTML = '';
+}
+}
 function showGate(message='') { $('loading').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gateMsg').textContent=message; }
 async function checkAccess() {
   $('gateMsg').textContent='Проверяем подписку…';
