@@ -93,17 +93,38 @@ content.innerHTML = '';
 }
 function showGate(message='') { $('loading').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gateMsg').textContent=message; }
 async function checkAccess() {
-  $('gateMsg').textContent='Проверяем подписку…';
-  try {
-    const r=await api('/api/access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({initData})});
-    const d=await r.json();
-    if(!r.ok) throw new Error(d.error||'Не удалось проверить доступ');
-    access=d;
-    $('gate').classList.add('hidden'); $('loading').classList.add('hidden');
-    $('home').classList.remove('hidden');
-    if(access.isAdmin) $('adminTop').classList.remove('hidden');
-    await loadPosts();
-  } catch(e) { showGate(e.message); }
+$('gateMsg').textContent = 'Проверяем подписку…';
+
+try {
+const controller = new AbortController();
+const timer = setTimeout(() => controller.abort(), 15000);
+
+let r;
+try {
+  r = await api('/api/access', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ initData }),
+    signal: controller.signal
+  });
+} finally {
+  clearTimeout(timer);
+}
+
+const d = await r.json();
+if (!r.ok) throw new Error(d.error || 'Не удалось проверить доступ');
+
+access = d;
+$('gate').classList.add('hidden');
+$('loading').classList.add('hidden');
+$('home').classList.remove('hidden');
+
+if (access.isAdmin) $('adminTop').classList.remove('hidden');
+await loadPosts();} catch (e) {
+showGate(e.name === 'AbortError'
+? 'Сервер не ответил за 15 секунд. Попробуйте ещё раз.'
+: e.message);
+}
 }
 async function loadPosts(){try{const r=await fetch('/api/posts');posts=await r.json();renderPosts();renderAdmin()}catch{posts=[]}}
 function renderPosts(){
