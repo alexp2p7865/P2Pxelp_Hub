@@ -11,6 +11,7 @@ async function api(url, options={}) {
   return fetch(url,{...options,headers});
 }
 function showPage(id) {
+  $(‘loading’).classList.add(‘hidden’);
   document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
   $(id)?.classList.remove('hidden');
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('selected',b.dataset.tab===id));
