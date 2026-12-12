@@ -59,6 +59,7 @@ async function getIdentity(req) {
     const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChatMember`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({ chat_id: CHANNEL_ID, user_id: user.id })
     });
     const result = await response.json();
