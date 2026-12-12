@@ -140,7 +140,17 @@ function renderAdmin(){
   $('adminPosts').innerHTML=posts.length?posts.map(p=>`<div class="admin-row"><span>${safe(p.title)}</span><button data-delete="${p.id}">Удалить</button></div>`).join(''):'<p class="muted">Публикаций пока нет.</p>';
   document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить публикацию?'))return;const r=await api('/api/posts/'+b.dataset.delete,{method:'DELETE'});if(r.ok)loadPosts();else alert((await r.json()).error||'Ошибка')});
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{let tab=b.dataset.tab;if(tab==='searchTab'){showPage('materials');$('search').focus()}else showPage(tab)}));
+document.querySelectorAll('[data-tab]').forEach(b => {
+  b.addEventListener('click', () => {
+    const tab = b.dataset.tab;
+    if (tab === 'searchTab') {
+      showPage('materials');
+      $('search').focus();
+    } else {
+      showPage(tab);
+    }
+  });
+});
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderPosts()});
 $('search').addEventListener('input',renderPosts);
 $('checkAccess').onclick=checkAccess;
