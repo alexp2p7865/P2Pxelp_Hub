@@ -80,7 +80,7 @@ if (!content || !safetyLessons[index]) return;
 const lesson = safetyLessons[index];
 content.classList.remove('hidden');
 
-content.innerHTML = `<button class="back-btn" onclick="closeSafetyModule()">← Назад к модулям</button><h2>${lesson.title}</h2><p>${lesson.text}</p>;
+content.innerHTML = `<button class="back-btn" onclick="closeSafetyModule()">← Назад к модулям</button><h2>${lesson.title}</h2><p>${lesson.text}</p>`;
 content.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
