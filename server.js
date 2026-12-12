@@ -74,7 +74,7 @@ async function getIdentity(req) {
 }
 
 app.post('/api/access', async (req, res) => {
- 
+ console.log(‘ACCESS ROUTE CALLED’);
   const identity = await getIdentity(req);
   if (identity.error) return res.status(401).json({ ok: false, error: identity.error, channelUrl: CHANNEL_URL });
   res.json({ ok: true, isMember: identity.isMember, isAdmin: identity.isAdmin, channelUrl: CHANNEL_URL,
