@@ -139,6 +139,9 @@
   right: 64px;
   top: 50%;
   transform: translateY(-50%);
+  color: #e8c36c;
+  font-size: 38px;
+  line-height: 1;
 }
 
 #strategyContent {
