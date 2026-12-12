@@ -117,7 +117,7 @@ if (!r.ok) throw new Error(d.error || 'Не удалось проверить д
 access = d;
 $('gate').classList.add('hidden');
 $('loading').classList.add('hidden');
-$('home').classList.remove('hidden');
+
 
 if (access.isAdmin) $('adminTop').classList.remove('hidden');
 await loadPosts();} catch (e) {
