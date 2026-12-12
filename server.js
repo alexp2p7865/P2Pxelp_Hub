@@ -66,7 +66,7 @@ async function getIdentity(req) {
     if (!result.ok) throw new Error(result.description || 'Telegram API error');
     member = result.result;
   } catch (e) {
-    return { error: `Не удалось проверить подписку: ${e.message}` };
+  return { error: `Не удалось проверить подписку: ${e.message}` };
   }
   const isMember = ['creator', 'administrator', 'member'].includes(member.status) ||
     (member.status === 'restricted' && member.is_member === true);
@@ -74,7 +74,7 @@ async function getIdentity(req) {
 }
 
 app.post('/api/access', async (req, res) => {
- console.log(‘ACCESS ROUTE CALLED’);
+ console.log('ACCESS ROUTE CALLED')
   const identity = await getIdentity(req);
   if (identity.error) return res.status(401).json({ ok: false, error: identity.error, channelUrl: CHANNEL_URL });
   res.json({ ok: true, isMember: identity.isMember, isAdmin: identity.isAdmin, channelUrl: CHANNEL_URL,
